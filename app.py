@@ -4,17 +4,13 @@ import pandas as pd
 import gspread
 import uuid
 
-# ----------------------------------
-# APPLICATION CONFIGURATION
-# ----------------------------------
-
 st.set_page_config(
     page_title="Student Registration",
-    page_icon="🎓",
+    page_icon="-)",
     layout="wide"
 )
 
-st.title("🎓 Student Registration Portal")
+st.title(" Student Registration Portal")
 st.write("Register your academic details using the form below.")
 
 FILE_COLUMNS = [
@@ -31,10 +27,6 @@ FILE_COLUMNS = [
     "CGPA"
 ]
 
-
-# ----------------------------------
-# GOOGLE SHEETS CONNECTION
-# ----------------------------------
 
 @st.cache_resource
 def connect_google_sheets():
@@ -63,9 +55,6 @@ except Exception:
     st.stop()
 
 
-# ----------------------------------
-# STUDENT REGISTRATION FORM
-# ----------------------------------
 
 st.subheader("Student Information")
 
@@ -128,9 +117,6 @@ with st.form("student_registration", clear_on_submit=True):
     )
 
 
-# ----------------------------------
-# VALIDATION AND DATA INSERTION
-# ----------------------------------
 
 if submitted:
 
@@ -199,10 +185,6 @@ if submitted:
                 "Please try again or contact the administrator."
             )
 
-
-# ----------------------------------
-# ADMIN SECTION
-# ----------------------------------
 
 st.divider()
 
